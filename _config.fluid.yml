@@ -1,0 +1,276 @@
+# =============================================================
+# Fluid 主题配置（只写需要覆盖的项，其余使用主题默认值）
+# 完整配置项参考: node_modules/hexo-theme-fluid/_config.yml
+# 文档: https://hexo.fluid-dev.com/docs/guide/
+# =============================================================
+
+favicon: /img/favicon.png
+apple_touch_icon: /img/apple-touch-icon.png
+
+code:
+  copy_btn: true
+  highlight:
+    enable: true
+    line_number: true
+    lib: "highlightjs"
+    highlightjs:
+      style: "github"
+      style_dark: "github dark"
+
+fun_features:
+  typing:
+    enable: true
+    typeSpeed: 80
+    cursorChar: "|"
+    loop: false
+    scope: ["home"]
+  anchorjs:
+    enable: true
+    element: h2,h3,h4
+    placement: left
+    visible: hover
+    icon: "#"
+  progressbar:
+    enable: true
+    height_px: 3
+    color: "#b4689c"
+    options: { showSpinner: false, trickleSpeed: 100 }
+
+dark_mode:
+  enable: true
+  default: auto
+
+# 配色取自首页横幅「夜空 + 晚霞紫」
+color:
+  body_bg_color: "#f4f4f8"
+  body_bg_color_dark: "#14141c"
+
+  navbar_bg_color: "#2b2a3d"
+  navbar_bg_color_dark: "#1b1b26"
+  navbar_text_color: "#fff"
+  navbar_text_color_dark: "#e0e0ea"
+
+  subtitle_color: "#fff"
+  subtitle_color_dark: "#e0e0ea"
+
+  text_color: "#3c3f4f"
+  text_color_dark: "#c9cad6"
+  sec_text_color: "#7a7d90"
+  sec_text_color_dark: "#9a9cae"
+
+  board_color: "#fff"
+  board_color_dark: "#1e1e2a"
+
+  post_text_color: "#2e3142"
+  post_text_color_dark: "#c9cad6"
+  post_heading_color: "#1d1f2c"
+  post_heading_color_dark: "#e6e6f0"
+
+  post_link_color: "#6a4fc4"
+  post_link_color_dark: "#a995ff"
+  link_hover_color: "#b4588a"
+  link_hover_color_dark: "#e58fbf"
+  link_hover_bg_color: "#f3f0fb"
+  link_hover_bg_color_dark: "#2c2a3d"
+
+  line_color: "#ebebf2"
+  line_color_dark: "#33334a"
+
+  scrollbar_color: "#cfcfdc"
+  scrollbar_color_dark: "#45455c"
+  scrollbar_hover_color: "#a9a9bd"
+  scrollbar_hover_color_dark: "#5f5f7a"
+
+  button_bg_color: "transparent"
+  button_bg_color_dark: "transparent"
+  button_hover_bg_color: "#f1eff8"
+  button_hover_bg_color_dark: "#33324a"
+
+font:
+  font_size: 16px
+  font_family: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif'
+  letter_spacing: 0.02em
+  code_font_size: 85%
+
+custom_css: /css/custom.css
+
+lazyload:
+  enable: true
+  onlypost: false
+
+# ---------------- 页头 ----------------
+navbar:
+  blog_title: "Kevin's Blog"
+  ground_glass:
+    enable: true
+    px: 8
+    alpha: 0.72
+  menu:
+    - { key: "home", link: "/", icon: "iconfont icon-home-fill" }
+    - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill" }
+    - { key: "category", link: "/categories/", icon: "iconfont icon-category-fill" }
+    - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill" }
+    - { key: "about", link: "/about/", icon: "iconfont icon-user-fill" }
+
+search:
+  enable: true
+  field: post
+  content: true
+
+banner:
+  parallax: true
+  width_height_ratio: 1.0
+
+# ---------------- 页脚 ----------------
+footer:
+  content: '
+    <span>© 2022 - 2026 kevin</span>
+    <span class="footer-sep">·</span>
+    <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a>
+    <i class="iconfont icon-love"></i>
+    <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a>
+  '
+  statistics:
+    enable: false
+
+# ---------------- 首页 ----------------
+index:
+  banner_img: /img/banner.jpg
+  banner_img_height: 100
+  banner_mask_alpha: 0.15
+  slogan:
+    enable: true
+    text:
+      - "记录学习与生活"
+      - "失败总是贯穿人生始终"
+  auto_excerpt:
+    enable: true
+  post_url_target: _self
+  post_meta:
+    date: true
+    category: true
+    tag: true
+
+# ---------------- 文章页 ----------------
+post:
+  banner_img: /img/banner.jpg
+  banner_img_height: 60
+  banner_mask_alpha: 0.25
+  default_index_img:
+  meta:
+    author:
+      enable: false
+    date:
+      enable: true
+      format: "YYYY年M月D日"
+    wordcount:
+      enable: true
+    min2read:
+      enable: true
+      awl: 2
+      wpm: 300
+  updated:
+    enable: true
+    date_format: "YYYY年M月D日"
+    relative: false
+    note_class: info
+  toc:
+    enable: true
+    placement: right
+    headingSelector: "h1,h2,h3,h4"
+    collapseDepth: 0
+  copyright:
+    enable: true
+    license: "BY-NC-SA"
+    author:
+      enable: true
+    post_date:
+      enable: true
+      format: "YYYY年M月D日"
+  prev_next:
+    enable: true
+  image_caption:
+    enable: true
+  image_zoom:
+    enable: true
+  # 评论：原 Valine（LeanCloud 国内节点）接口已无法访问，且 LeanCloud 将于 2027-01-12 停服，暂时关闭。
+  # 推荐改用 giscus（基于 GitHub Discussions）：在 https://giscus.app 生成参数后填到下方 giscus 配置，
+  # 再把这里改为 enable: true / type: giscus 即可。
+  comments:
+    enable: false
+    type: giscus
+
+giscus:
+  repo:          # 例如 Kevin-sol/Kevin-sol.github.io
+  repo-id:
+  category:
+  category-id:
+  theme-light: light
+  theme-dark: dark_dimmed
+  mapping: pathname
+  reactions-enabled: 1
+  emit-metadata: 0
+  input-position: top
+  lang: zh-CN
+
+# Valine（保留原配置备查）
+valine:
+  appId: khE6h6iOT6fzuI7QMxyXM7bx-gzGzoHsz
+  appKey: i9JgG2yk5R0l5T4Dkxb3h0Il
+  placeholder: "Just go go ~ 留下你的想法吧"
+  avatar: "retro"
+  meta: ["nick", "mail", "link"]
+  pageSize: 10
+  lang: "zh-CN"
+
+# ---------------- 其他页面 ----------------
+archive:
+  banner_img: /img/banner.jpg
+  banner_img_height: 50
+  banner_mask_alpha: 0.25
+
+category:
+  enable: true
+  banner_img: /img/banner.jpg
+  banner_img_height: 50
+  banner_mask_alpha: 0.25
+
+tag:
+  enable: true
+  banner_img: /img/banner.jpg
+  banner_img_height: 50
+  banner_mask_alpha: 0.25
+  tagcloud:
+    min_font: 16
+    max_font: 30
+    unit: px
+    start_color: "#b9a8e8"
+    end_color: "#6a4fc4"
+
+about:
+  enable: true
+  banner_img: /img/banner.jpg
+  banner_img_height: 50
+  banner_mask_alpha: 0.25
+  avatar: /img/avatar.jpg
+  name: "kevin"
+  intro: "计算机专业 · 记录学习与生活"
+  icons:
+    - { class: "iconfont icon-github-fill", link: "https://github.com/Kevin-sol", tip: "GitHub" }
+    - { class: "iconfont icon-mail", link: "mailto:kevin2558261731@gmail.com", tip: "Email" }
+    - { class: "iconfont icon-wechat-fill", qrcode: "/img/wechat.jpg" }
+
+page:
+  banner_img: /img/banner.jpg
+  banner_img_height: 50
+  banner_mask_alpha: 0.25
+
+page404:
+  enable: true
+  banner_img: /img/banner.jpg
+  banner_img_height: 85
+  banner_mask_alpha: 0.25
+  redirect_delay: 5000
+
+links:
+  enable: false

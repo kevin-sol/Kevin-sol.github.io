@@ -13,7 +13,7 @@ timezone: Asia/Shanghai
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://example.com
+url: https://kevin-sol.github.io
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -97,52 +97,22 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: next
+theme: fluid
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: git
-  repo: git@github.com:Kevin-sol/Kevin-sol.github.io.git
+  repo: https://github.com/kevin-sol/Kevin-sol.github.io.git
   branch: master
-  
- 
-jsonContent:
-  dateFormat: MM-DD
-  pages:
-    title: true
-    text: true
-    path: true
-    date: true
-    excerpt: true
-    preview: true
-  posts:
-    title: true
-    text: true
-    path: true
-    date: true
-    excerpt: true
-    tags: [{
-      name: tag.name,
-      slug: tag.slug,
-      permalink: tag.permalink
-    }]
-    preview: true
 
-search:
-path: search.xml
-field: post
-format: html
-limit: 10000
+# Markdown 渲染：解析文章资源文件夹中的图片（配合 scripts/typora-asset-path.js）
+marked:
+  prependRoot: true
+  postAsset: true
 
-# Extensions
-## Plugins: http://hexo.io/plugins/
-#RSS订阅
-plugin:
-- hexo-generator-feed
-#Feed Atom
+# RSS 订阅（hexo-generator-feed）
 feed:
-	type: atom
-	path: atom.xml
-	limit: 20
-
+  type: atom
+  path: atom.xml
+  limit: 20

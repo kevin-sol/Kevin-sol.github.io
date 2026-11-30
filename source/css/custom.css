@@ -1,0 +1,207 @@
+/* =============================================================
+ * Kevin's Blog 自定义样式（叠加在 Fluid 主题之上）
+ * 风格：简洁清爽 · 卡片 · 柔和阴影 · 晚霞紫点缀
+ * ============================================================= */
+
+:root {
+  --accent: #6a4fc4;
+  --accent-soft: rgba(106, 79, 196, 0.05);
+  --accent-border: rgba(106, 79, 196, 0.35);
+  --dusk: #b4588a;
+  --card-radius: 14px;
+  --card-shadow: 0 2px 6px rgba(30, 30, 60, 0.04), 0 10px 30px rgba(30, 30, 60, 0.06);
+}
+
+[data-user-color-scheme="dark"] {
+  --accent: #a995ff;
+  --accent-soft: rgba(169, 149, 255, 0.06);
+  --accent-border: rgba(169, 149, 255, 0.4);
+  --dusk: #e58fbf;
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+::selection {
+  background: rgba(180, 88, 138, 0.22);
+}
+
+/* ---------- 首页横幅 ---------- */
+#banner .banner-text {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+#banner #subtitle {
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+/* 横幅底部渐变，过渡到正文背景，更柔和 */
+#banner .mask::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(20, 18, 32, 0.35));
+  pointer-events: none;
+}
+
+/* ---------- 主面板 ---------- */
+#board {
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+}
+
+/* ---------- 首页文章卡片 ---------- */
+.index-card {
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--line-color);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.index-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+  box-shadow: var(--card-shadow);
+}
+
+.index-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, var(--accent), var(--dusk));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.index-card:hover::before {
+  opacity: 1;
+}
+
+.index-header {
+  font-size: 1.4rem;
+}
+
+.index-header a {
+  transition: color 0.2s ease;
+}
+
+.index-card:hover .index-header a {
+  color: var(--accent);
+}
+
+.index-excerpt {
+  line-height: 1.7;
+}
+
+.index-btm .post-meta {
+  font-size: 0.875rem;
+}
+
+.index-img img {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* ---------- 文章正文 ---------- */
+.markdown-body h2 {
+  position: relative;
+  padding-left: 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line-color);
+}
+
+.markdown-body h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  height: 1em;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, var(--accent), var(--dusk));
+}
+
+.markdown-body p,
+.markdown-body li {
+  line-height: 1.85;
+}
+
+.markdown-body blockquote {
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--accent-soft);
+  color: var(--sec-text-color);
+}
+
+.markdown-body :not(pre) > code {
+  color: var(--dusk);
+  border-radius: 5px;
+  padding: 0.15em 0.4em;
+}
+
+.markdown-body pre {
+  border-radius: 10px;
+}
+
+.markdown-body img {
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(30, 30, 60, 0.1);
+}
+
+/* ---------- 标签 / 分类 / 归档 ---------- */
+.tagcloud a,
+.category-list a,
+.list-group-item {
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.post-tag,
+.post-metas .post-meta a {
+  border-radius: 6px;
+}
+
+/* ---------- 关于页 ---------- */
+.about-avatar img {
+  box-shadow: 0 6px 24px rgba(30, 30, 60, 0.18);
+}
+
+.about-icons > a {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.about-icons > a:hover {
+  transform: translateY(-2px);
+  color: var(--accent);
+}
+
+/* ---------- 页脚 ---------- */
+.footer-sep {
+  margin: 0 0.4rem;
+  opacity: 0.6;
+}
+
+.footer-inner {
+  font-size: 0.875rem;
+}
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 767px) {
+  .index-card {
+    padding: 1rem 1.1rem;
+  }
+
+  #banner #subtitle {
+    font-size: 1.25rem;
+  }
+}
