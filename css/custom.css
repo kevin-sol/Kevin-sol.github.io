@@ -1,55 +1,294 @@
 /* =============================================================
  * Kevin's Blog 自定义样式（叠加在 Fluid 主题之上）
- * 风格：简洁清爽 · 卡片 · 柔和阴影 · 晚霞紫点缀
+ * 主题：「晨雾山峦」—— 天蓝 / 薰衣草 / 蜜桃，简洁清爽
+ * 深色模式自动切换为同构图的夜景横幅
  * ============================================================= */
 
 :root {
-  --accent: #6a4fc4;
-  --accent-soft: rgba(106, 79, 196, 0.05);
-  --accent-border: rgba(106, 79, 196, 0.35);
-  --dusk: #b4588a;
-  --card-radius: 14px;
-  --card-shadow: 0 2px 6px rgba(30, 30, 60, 0.04), 0 10px 30px rgba(30, 30, 60, 0.06);
+  --accent: #4a6bd1;
+  --accent-2: #e0795a;
+  --accent-soft: rgba(74, 107, 209, 0.05);
+  --accent-border: rgba(74, 107, 209, 0.3);
+  --grad: linear-gradient(135deg, #5d7ee8 0%, #9b8eea 52%, #ef9c80 100%);
+  --card-radius: 16px;
+  --card-shadow: 0 2px 8px rgba(60, 80, 140, 0.05), 0 12px 32px rgba(60, 80, 140, 0.08);
+  --hero-title-color: #1c294b;
+  --hero-sub-color: #3f4f75;
 }
 
-[data-user-color-scheme="dark"] {
-  --accent: #a995ff;
-  --accent-soft: rgba(169, 149, 255, 0.06);
-  --accent-border: rgba(169, 149, 255, 0.4);
-  --dusk: #e58fbf;
-  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 10px 30px rgba(0, 0, 0, 0.3);
+html[data-user-color-scheme="dark"] {
+  --accent: #8fb0ff;
+  --accent-2: #f4b59c;
+  --accent-soft: rgba(143, 176, 255, 0.06);
+  --accent-border: rgba(143, 176, 255, 0.35);
+  --grad: linear-gradient(135deg, #7d9bff 0%, #a796e8 52%, #e8a58f 100%);
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --hero-title-color: #ffffff;
+  --hero-sub-color: #d2dcf5;
 }
 
 ::selection {
-  background: rgba(180, 88, 138, 0.22);
+  background: rgba(240, 165, 138, 0.35);
 }
 
-/* ---------- 首页横幅 ---------- */
-#banner .banner-text {
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+/* ---------- 页面背景：淡淡的天空光晕 ---------- */
+body {
+  background-image:
+    radial-gradient(1100px 520px at 0% 30%, rgba(156, 200, 247, 0.18), transparent 70%),
+    radial-gradient(900px 480px at 100% 70%, rgba(201, 203, 245, 0.22), transparent 70%);
+  background-attachment: fixed;
 }
 
-#banner #subtitle {
-  font-size: 1.6rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+html[data-user-color-scheme="dark"] body {
+  background-image:
+    radial-gradient(1100px 520px at 0% 30%, rgba(36, 59, 105, 0.35), transparent 70%),
+    radial-gradient(900px 480px at 100% 70%, rgba(146, 134, 181, 0.12), transparent 70%);
 }
 
-/* 横幅底部渐变，过渡到正文背景，更柔和 */
+/* ---------- 导航栏 ---------- */
+#navbar:not(.top-nav-collapse) {
+  box-shadow: none;
+}
+
+#navbar:not(.top-nav-collapse) .navbar-brand,
+#navbar:not(.top-nav-collapse) .nav-link {
+  text-shadow: 0 1px 10px rgba(25, 42, 92, 0.42);
+}
+
+#navbar .navbar-brand strong {
+  letter-spacing: 0.03em;
+}
+
+/* ---------- 横幅 ---------- */
+#banner > .full-bg-img {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+/* 深色模式：叠一层夜景图，平滑淡入切换 */
+#banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/img/banner-dark.jpg") no-repeat center center / cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 0;
+}
+
+html[data-user-color-scheme="dark"] #banner::before {
+  opacity: 1;
+}
+
+/* 顶部柔和暗角：保证透明导航栏文字清晰 */
+#banner .mask::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(30, 50, 105, 0.3), rgba(30, 50, 105, 0));
+  pointer-events: none;
+}
+
+/* 底部渐隐到页面背景 */
 #banner .mask::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 28%;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(20, 18, 32, 0.35));
+  height: 16%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), var(--body-bg-color));
+  opacity: 0.85;
   pointer-events: none;
+}
+
+#banner .banner-text {
+  position: relative;
+  z-index: 2;
+  text-shadow: none;
+}
+
+#banner .scroll-down-bar {
+  z-index: 2;
+}
+
+#banner .scroll-down-bar i {
+  color: rgba(28, 41, 75, 0.62);
+  transition: color 0.25s ease;
+}
+
+html[data-user-color-scheme="dark"] #banner .scroll-down-bar i {
+  color: rgba(235, 240, 255, 0.85);
+}
+
+/* ---------- 首页名片（磨砂玻璃面板） ---------- */
+.banner--home .mask {
+  padding-top: 56px;
+  padding-bottom: 10vh;
+}
+
+#banner .banner-text.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(400px, 86vw);
+  max-width: 420px;
+  padding: 2rem 2.5rem 1.8rem;
+  border-radius: 26px;
+  background-color: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 12px 36px rgba(55, 80, 145, 0.14);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html[data-user-color-scheme="dark"] #banner .banner-text.hero {
+  background-color: rgba(12, 20, 44, 0.46);
+  border-color: rgba(185, 205, 255, 0.22);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.42);
+}
+
+.hero-avatar {
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(45, 68, 130, 0.22);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html[data-user-color-scheme="dark"] .hero-avatar {
+  border-color: rgba(210, 224, 255, 0.72);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+}
+
+.hero-avatar:hover {
+  transform: rotate(360deg) scale(1.04);
+}
+
+.hero-name {
+  margin-top: 0.9rem;
+  font-size: 2.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: var(--hero-title-color);
+  transition: color 0.25s ease;
+}
+
+#banner .hero-slogan {
+  margin: 0.55rem 0 0;
+  min-height: 1.75rem;
+}
+
+#banner #subtitle {
+  font-size: 1.12rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--hero-sub-color);
+  transition: color 0.25s ease;
+}
+
+.hero-links {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+.hero-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #3b5ac2 !important;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(74, 107, 209, 0.22);
+  box-shadow: 0 4px 12px rgba(55, 80, 145, 0.12);
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+html[data-user-color-scheme="dark"] .hero-link {
+  color: #eef2ff !important;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(200, 215, 255, 0.32);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.hero-link i {
+  font-size: 1.15rem;
+}
+
+.hero-link:hover {
+  transform: translateY(-3px);
+  background: var(--grad);
+  border-color: transparent;
+  color: #fff !important;
+}
+
+/* 微信二维码弹出在按钮下方，自带白边相框 */
+.hero-link .qr-img {
+  top: calc(100% + 12px);
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  max-width: 9.5rem;
+  padding: 7px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(30, 45, 90, 0.28);
+  filter: none !important;
+}
+
+/* ---------- 文章页 / 其他子页的横幅标题卡 ---------- */
+#banner:not(.banner--home) .mask {
+  padding-top: 56px;
+}
+
+#banner:not(.banner--home) .banner-text {
+  width: fit-content;
+  min-width: 220px;
+  max-width: min(680px, 88vw);
+  padding: 1.1rem 2.6rem;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 12px 36px rgba(55, 80, 145, 0.14);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--hero-sub-color);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+html[data-user-color-scheme="dark"] #banner:not(.banner--home) .banner-text {
+  background-color: rgba(12, 20, 44, 0.46);
+  border-color: rgba(185, 205, 255, 0.22);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.42);
+}
+
+#banner:not(.banner--home) #subtitle {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--hero-title-color);
+}
+
+#banner:not(.banner--home) .post-meta {
+  color: var(--hero-sub-color);
+  font-size: 0.92rem;
 }
 
 /* ---------- 主面板 ---------- */
 #board {
-  border-radius: 18px;
+  border-radius: 20px;
   box-shadow: var(--card-shadow);
 }
 
@@ -57,10 +296,10 @@
 .index-card {
   position: relative;
   margin-bottom: 1.25rem;
-  padding: 1.25rem 1.5rem;
+  padding: 1.35rem 1.6rem;
   border-radius: var(--card-radius);
   border: 1px solid var(--line-color);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .index-card:hover {
@@ -74,11 +313,11 @@
   content: "";
   position: absolute;
   left: 0;
-  top: 22%;
-  bottom: 22%;
+  top: 20%;
+  bottom: 20%;
   width: 3px;
   border-radius: 3px;
-  background: linear-gradient(to bottom, var(--accent), var(--dusk));
+  background: var(--grad);
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -108,14 +347,22 @@
 }
 
 .index-img img {
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: none;
+}
+
+/* 分页 */
+.pagination .page-number.current,
+.pagination a:hover {
+  color: #fff !important;
+  background: var(--grad) !important;
+  border-radius: 8px;
 }
 
 /* ---------- 文章正文 ---------- */
 .markdown-body h2 {
   position: relative;
-  padding-left: 0.8rem;
+  padding-left: 0.85rem;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--line-color);
 }
@@ -128,7 +375,7 @@
   height: 1em;
   width: 4px;
   border-radius: 4px;
-  background: linear-gradient(to bottom, var(--accent), var(--dusk));
+  background: var(--grad);
 }
 
 .markdown-body p,
@@ -136,27 +383,49 @@
   line-height: 1.85;
 }
 
+.markdown-body a:not(.headerlink) {
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent-2), var(--accent-2));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease, color 0.2s ease;
+}
+
+.markdown-body a:not(.headerlink):hover {
+  background-size: 100% 1px;
+}
+
 .markdown-body blockquote {
   padding: 0.6rem 1rem;
   border-left: 4px solid var(--accent);
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 12px 12px 0;
   background: var(--accent-soft);
   color: var(--sec-text-color);
 }
 
 .markdown-body :not(pre) > code {
-  color: var(--dusk);
+  color: var(--accent-2);
   border-radius: 5px;
   padding: 0.15em 0.4em;
 }
 
 .markdown-body pre {
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .markdown-body img {
-  border-radius: 8px;
-  box-shadow: 0 4px 18px rgba(30, 30, 60, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(60, 80, 140, 0.12);
+}
+
+/* 目录当前项 */
+#toc .tocbot-active-link {
+  color: var(--accent) !important;
+}
+
+#toc .tocbot-active-link::before {
+  background: var(--grad) !important;
 }
 
 /* ---------- 标签 / 分类 / 归档 ---------- */
@@ -171,9 +440,14 @@
   border-radius: 6px;
 }
 
+.list-group-item:hover {
+  border-radius: 10px;
+}
+
 /* ---------- 关于页 ---------- */
 .about-avatar img {
-  box-shadow: 0 6px 24px rgba(30, 30, 60, 0.18);
+  border: 4px solid var(--board-bg-color);
+  box-shadow: 0 8px 28px rgba(60, 80, 140, 0.2);
 }
 
 .about-icons > a {
@@ -185,6 +459,22 @@
   color: var(--accent);
 }
 
+/* ---------- 回到顶部按钮 ---------- */
+#scroll-top-button {
+  border-radius: 50%;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#scroll-top-button:hover {
+  transform: translateY(-3px);
+  background: var(--grad);
+}
+
+#scroll-top-button:hover i {
+  color: #fff;
+}
+
 /* ---------- 页脚 ---------- */
 .footer-sep {
   margin: 0 0.4rem;
@@ -193,15 +483,75 @@
 
 .footer-inner {
   font-size: 0.875rem;
+  color: var(--sec-text-color);
 }
 
 /* ---------- 移动端 ---------- */
 @media (max-width: 767px) {
-  .index-card {
-    padding: 1rem 1.1rem;
+  /* 首页在竖屏下保留足够高度，避免名片挤压进顶部导航栏 */
+  .header-inner.header-inner--home {
+    min-height: 450px;
+    max-height: 520px;
+  }
+
+  .banner--home .mask {
+    padding-top: 64px;
+    padding-bottom: 24px;
+  }
+
+  #banner .banner-text.hero {
+    width: 82vw;
+    padding: 1.35rem 1.5rem 1.25rem;
+    border-radius: 22px;
+  }
+
+  .hero-avatar {
+    width: 78px;
+    height: 78px;
+    border-width: 3px;
+  }
+
+  .hero-name {
+    margin-top: 0.7rem;
+    font-size: 1.65rem;
   }
 
   #banner #subtitle {
-    font-size: 1.25rem;
+    font-size: 0.96rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-links {
+    margin-top: 1rem;
+    gap: 0.7rem;
+  }
+
+  .hero-link {
+    width: 38px;
+    height: 38px;
+  }
+
+  #banner:not(.banner--home) .banner-text {
+    min-width: 180px;
+    padding: 0.9rem 1.6rem;
+    border-radius: 16px;
+  }
+
+  #banner:not(.banner--home) #subtitle {
+    font-size: 1.4rem;
+  }
+
+  .index-card {
+    padding: 1rem 1.1rem;
+  }
+}
+
+/* 减少动态效果偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .hero-avatar,
+  .index-card,
+  #banner::before,
+  #banner .banner-text.hero {
+    transition: none;
   }
 }
