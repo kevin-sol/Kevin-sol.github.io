@@ -33,58 +33,58 @@ fun_features:
   progressbar:
     enable: true
     height_px: 3
-    color: "#b4689c"
+    color: "#f0a58a"
     options: { showSpinner: false, trickleSpeed: 100 }
 
 dark_mode:
   enable: true
   default: auto
 
-# 配色取自首页横幅「夜空 + 晚霞紫」
+# 配色取自首页横幅「晨雾山峦」（日间）与其夜景版（深色模式）
 color:
-  body_bg_color: "#f4f4f8"
-  body_bg_color_dark: "#14141c"
+  body_bg_color: "#f3f6fc"
+  body_bg_color_dark: "#0b1224"
 
-  navbar_bg_color: "#2b2a3d"
-  navbar_bg_color_dark: "#1b1b26"
+  navbar_bg_color: "#4d6aa6"
+  navbar_bg_color_dark: "#0f1830"
   navbar_text_color: "#fff"
-  navbar_text_color_dark: "#e0e0ea"
+  navbar_text_color_dark: "#e3e8f6"
 
-  subtitle_color: "#fff"
-  subtitle_color_dark: "#e0e0ea"
+  subtitle_color: "#1e2b4d"
+  subtitle_color_dark: "#eef2ff"
 
-  text_color: "#3c3f4f"
-  text_color_dark: "#c9cad6"
-  sec_text_color: "#7a7d90"
-  sec_text_color_dark: "#9a9cae"
+  text_color: "#2c3550"
+  text_color_dark: "#cfd6ea"
+  sec_text_color: "#6f7a96"
+  sec_text_color_dark: "#8f9ab8"
 
   board_color: "#fff"
-  board_color_dark: "#1e1e2a"
+  board_color_dark: "#121a30"
 
-  post_text_color: "#2e3142"
-  post_text_color_dark: "#c9cad6"
-  post_heading_color: "#1d1f2c"
-  post_heading_color_dark: "#e6e6f0"
+  post_text_color: "#2c3550"
+  post_text_color_dark: "#cfd6ea"
+  post_heading_color: "#1b2340"
+  post_heading_color_dark: "#e8ecf8"
 
-  post_link_color: "#6a4fc4"
-  post_link_color_dark: "#a995ff"
-  link_hover_color: "#b4588a"
-  link_hover_color_dark: "#e58fbf"
-  link_hover_bg_color: "#f3f0fb"
-  link_hover_bg_color_dark: "#2c2a3d"
+  post_link_color: "#4a6bd1"
+  post_link_color_dark: "#8fb0ff"
+  link_hover_color: "#e0795a"
+  link_hover_color_dark: "#f4b59c"
+  link_hover_bg_color: "#eef2fc"
+  link_hover_bg_color_dark: "#1b2644"
 
-  line_color: "#ebebf2"
-  line_color_dark: "#33334a"
+  line_color: "#e6ebf5"
+  line_color_dark: "#22304f"
 
-  scrollbar_color: "#cfcfdc"
-  scrollbar_color_dark: "#45455c"
-  scrollbar_hover_color: "#a9a9bd"
-  scrollbar_hover_color_dark: "#5f5f7a"
+  scrollbar_color: "#c7d0e6"
+  scrollbar_color_dark: "#2c3a5e"
+  scrollbar_hover_color: "#9fadd0"
+  scrollbar_hover_color_dark: "#42537e"
 
   button_bg_color: "transparent"
   button_bg_color_dark: "transparent"
-  button_hover_bg_color: "#f1eff8"
-  button_hover_bg_color_dark: "#33324a"
+  button_hover_bg_color: "#edf1fb"
+  button_hover_bg_color_dark: "#1f2b4a"
 
 font:
   font_size: 16px
@@ -96,7 +96,7 @@ custom_css: /css/custom.css
 
 lazyload:
   enable: true
-  onlypost: false
+  onlypost: true
 
 # ---------------- 页头 ----------------
 navbar:
@@ -137,7 +137,7 @@ footer:
 index:
   banner_img: /img/banner.jpg
   banner_img_height: 100
-  banner_mask_alpha: 0.15
+  banner_mask_alpha: 0
   slogan:
     enable: true
     text:
@@ -155,7 +155,7 @@ index:
 post:
   banner_img: /img/banner.jpg
   banner_img_height: 60
-  banner_mask_alpha: 0.25
+  banner_mask_alpha: 0
   default_index_img:
   meta:
     author:
@@ -226,32 +226,32 @@ valine:
 # ---------------- 其他页面 ----------------
 archive:
   banner_img: /img/banner.jpg
-  banner_img_height: 50
-  banner_mask_alpha: 0.25
+  banner_img_height: 55
+  banner_mask_alpha: 0
 
 category:
   enable: true
   banner_img: /img/banner.jpg
-  banner_img_height: 50
-  banner_mask_alpha: 0.25
+  banner_img_height: 55
+  banner_mask_alpha: 0
 
 tag:
   enable: true
   banner_img: /img/banner.jpg
-  banner_img_height: 50
-  banner_mask_alpha: 0.25
+  banner_img_height: 55
+  banner_mask_alpha: 0
   tagcloud:
     min_font: 16
     max_font: 30
     unit: px
-    start_color: "#b9a8e8"
-    end_color: "#6a4fc4"
+    start_color: "#b9c9f5"
+    end_color: "#4a6bd1"
 
 about:
   enable: true
   banner_img: /img/banner.jpg
-  banner_img_height: 50
-  banner_mask_alpha: 0.25
+  banner_img_height: 55
+  banner_mask_alpha: 0
   avatar: /img/avatar.jpg
   name: "kevin"
   intro: "计算机专业 · 记录学习与生活"
@@ -262,14 +262,14 @@ about:
 
 page:
   banner_img: /img/banner.jpg
-  banner_img_height: 50
-  banner_mask_alpha: 0.25
+  banner_img_height: 55
+  banner_mask_alpha: 0
 
 page404:
   enable: true
   banner_img: /img/banner.jpg
   banner_img_height: 85
-  banner_mask_alpha: 0.25
+  banner_mask_alpha: 0
   redirect_delay: 5000
 
 links:

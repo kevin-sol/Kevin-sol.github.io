@@ -1,0 +1,64 @@
+<%#
+  自定义页头（覆盖 Fluid 默认的 header 注入点，由 scripts/hero-header.js 注册）
+  - 首页：横幅内显示头像、名字、打字机 slogan 和社交图标
+  - 其他页面：与 Fluid 原版一致
+%>
+<%
+var banner_img_height = parseFloat(page.banner_img_height || theme.index.banner_img_height)
+%>
+
+<div class="header-inner <%= is_home() ? 'header-inner--home' : '' %>" style="height: <%= banner_img_height %>vh;">
+  <%- partial('_partials/header/navigation') %>
+
+  <% if (is_home()) { %>
+    <%
+    var banner_img = page.banner_img || theme.index.banner_img
+    var banner_mask_alpha = parseFloat(page.banner_mask_alpha || theme.index.banner_mask_alpha)
+    var subtitle = page.subtitle || page.title
+    var about = theme.about || {}
+    %>
+    <div id="banner" class="banner banner--home"<%- theme.banner && theme.banner.parallax ? ' parallax=true' : '' %>
+         style="background: url('<%- url_for(banner_img) %>') no-repeat center center; background-size: cover;">
+      <div class="full-bg-img">
+        <div class="mask flex-center" style="background-color: rgba(0, 0, 0, <%= banner_mask_alpha %>)">
+          <div class="banner-text text-center fade-in-up hero">
+            <% if (about.avatar) { %>
+              <img class="hero-avatar" src="<%= url_for(about.avatar) %>" alt="avatar">
+            <% } %>
+            <% if (about.name) { %>
+              <div class="hero-name"><%- about.name %></div>
+            <% } %>
+            <div class="h2 hero-slogan">
+              <% if (theme.fun_features.typing.enable && in_scope(theme.fun_features.typing.scope)) { %>
+                <span id="subtitle" data-typed-text="<%= subtitle %>"></span>
+              <% } else { %>
+                <span id="subtitle"><%- subtitle %></span>
+              <% } %>
+            </div>
+            <div class="hero-links">
+              <% for (const each of about.icons || []) { %>
+                <% if (!each.class) continue; %>
+                <% var isQr = each.qrcode %>
+                <a <%- isQr ? '' : ('href="' + url_for(each.link) + '" target="_blank" rel="noopener"') %>
+                   class="hero-link <%= isQr ? 'qr-trigger' : '' %>"
+                   aria-label="<%= each.tip || 'WeChat' %>">
+                  <i class="<%= each.class %>" aria-hidden="true"></i>
+                  <% if (isQr) { %>
+                    <img class="qr-img" src="<%= url_for(each.qrcode) %>" alt="qrcode">
+                  <% } %>
+                </a>
+              <% } %>
+            </div>
+          </div>
+          <% if (theme.scroll_down_arrow.enable && theme.scroll_down_arrow.banner_height_limit <= banner_img_height) { %>
+            <div class="scroll-down-bar">
+              <i class="iconfont icon-arrowdown"></i>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  <% } else { %>
+    <%- partial('_partials/header/banner') %>
+  <% } %>
+</div>
