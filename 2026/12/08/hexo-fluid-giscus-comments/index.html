@@ -1,0 +1,1002 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/apple-touch-icon.png">
+  <link rel="icon" href="/img/favicon.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#4d6aa6">
+  <meta name="author" content="kevin">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="LeanCloud 即将停服，老博客的 Valine 评论区早已打不开。这篇记录如何用 giscus 把评论搬到 GitHub Discussions 上：零服务器、零数据库、自动跟随暗色模式。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="告别 Valine：用 giscus 给 Hexo Fluid 博客接入 GitHub Discussions 评论">
+<meta property="og:url" content="https://kevin-sol.github.io/2026/12/08/hexo-fluid-giscus-comments/index.html">
+<meta property="og:site_name" content="Kevin_blog">
+<meta property="og:description" content="LeanCloud 即将停服，老博客的 Valine 评论区早已打不开。这篇记录如何用 giscus 把评论搬到 GitHub Discussions 上：零服务器、零数据库、自动跟随暗色模式。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-08T09:35:00.000Z">
+<meta property="article:modified_time" content="2026-12-08T09:35:56.068Z">
+<meta property="article:author" content="kevin">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="Fluid">
+<meta property="article:tag" content="giscus">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>告别 Valine：用 giscus 给 Hexo Fluid 博客接入 GitHub Discussions 评论 - Kevin_blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"kevin-sol.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":80,"cursorChar":"|","loop":false,"scope":["home"]},"anchorjs":{"enable":true,"element":"h2,h3,h4","placement":"left","visible":"hover","icon":"#"},"progressbar":{"enable":true,"height_px":3,"color":"#f0a58a","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":true,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="Kevin_blog" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+
+<div class="header-inner " style="height: 60vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Kevin&#39;s Blog</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">告别 Valine：用 giscus 给 Hexo Fluid 博客接入 GitHub Discussions 评论</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-08 17:35" pubdate>
+          2026年12月8日
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          9 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+  
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">告别 Valine：用 giscus 给 Hexo Fluid 博客接入 GitHub Discussions 评论</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    本文最后更新于 2026年12月8日
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <p>上一篇<a href="/2026/11/30/blog-redesign-hexo-fluid/">翻新记录</a>里提到过一个遗留问题：博客原来的 Valine 评论区已经挂了，我只能先把评论关掉。这一篇就把这个坑填上——换成 <strong>giscus</strong>，让评论区重新开张。</p>
+<h2 id="为什么要换掉-Valine"><a href="#为什么要换掉-Valine" class="headerlink" title="为什么要换掉 Valine"></a>为什么要换掉 Valine</h2><p>Valine 是很多老 Hexo 博客的标配：前端一段脚本，数据存在 LeanCloud 上，不用自己搭后端。但它现在有两个绕不过去的问题：</p>
+<ol>
+<li><strong>接口已经访问失败</strong>。我的博客翻新时检查过，原来的 Valine 请求 LeanCloud 国内节点直接返回 HTTP 400，评论区一片空白。</li>
+<li><strong>LeanCloud 即将停止对外服务</strong>。官方公告的时间是 2027 年 1 月 12 日，就算现在修好，也撑不了多久。</li>
+</ol>
+<p>既然迟早要迁移，不如一步到位。</p>
+<h2 id="为什么选-giscus"><a href="#为什么选-giscus" class="headerlink" title="为什么选 giscus"></a>为什么选 giscus</h2><p>giscus 是一个基于 <strong>GitHub Discussions</strong> 的评论系统：每篇文章对应仓库里的一个 Discussion，访客的评论就是这个 Discussion 下的回复。</p>
+<p>和 Valine 相比，它的优点很明显：</p>
+<table>
+<thead>
+<tr>
+<th align="left">对比项</th>
+<th align="left">Valine</th>
+<th align="left">giscus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">数据存储</td>
+<td align="left">LeanCloud（第三方 BaaS）</td>
+<td align="left">自己仓库的 GitHub Discussions</td>
+</tr>
+<tr>
+<td align="left">需要服务器 &#x2F; 数据库</td>
+<td align="left">需要 LeanCloud 应用</td>
+<td align="left">不需要</td>
+</tr>
+<tr>
+<td align="left">垃圾评论</td>
+<td align="left">匿名评论，容易被刷</td>
+<td align="left">需要 GitHub 登录，基本没有</td>
+</tr>
+<tr>
+<td align="left">管理评论</td>
+<td align="left">LeanCloud 控制台</td>
+<td align="left">直接在 GitHub 上管理</td>
+</tr>
+<tr>
+<td align="left">暗色模式</td>
+<td align="left">需要自己写样式</td>
+<td align="left">内置多套主题，可动态切换</td>
+</tr>
+<tr>
+<td align="left">费用</td>
+<td align="left">有免费额度限制</td>
+<td align="left">免费、开源</td>
+</tr>
+</tbody></table>
+<p>缺点也要说清楚：</p>
+<ul>
+<li><strong>评论者需要 GitHub 账号</strong>。对技术博客来说问题不大，但如果读者不是程序员，门槛会高一点。</li>
+<li><strong>依赖 <code>giscus.app</code> 和 GitHub 的可访问性</strong>。在部分网络环境下加载可能偏慢。</li>
+</ul>
+<p>对我这种以技术笔记为主的博客，这些缺点完全可以接受。</p>
+<h2 id="第一步：仓库准备"><a href="#第一步：仓库准备" class="headerlink" title="第一步：仓库准备"></a>第一步：仓库准备</h2><p>giscus 对仓库有三个要求：</p>
+<ol>
+<li><strong>仓库必须是公开的</strong>，否则访客看不到评论。GitHub Pages 的仓库本来就是公开的，这一条天然满足。</li>
+<li><strong>开启 Discussions 功能</strong>：进入仓库 <code>Settings</code> → <code>General</code> → <code>Features</code>，勾选 <code>Discussions</code>。</li>
+<li><strong>安装 giscus GitHub App</strong>：打开 <a target="_blank" rel="noopener" href="https://github.com/apps/giscus">https://github.com/apps/giscus</a>，点击 <code>Install</code>，授权范围选择 <code>Only select repositories</code>，只勾选博客仓库即可，没必要给全部仓库授权。</li>
+</ol>
+<p>开启 Discussions 之后，建议新建一个专门的分类来存放评论，比如叫 <code>Comments</code>，类型选 <strong>Announcement</strong>。Announcement 类型的分类只有维护者和 giscus 能创建新的 Discussion，可以防止别人在这个分类下乱开帖子。</p>
+<h2 id="第二步：在-giscus-app-生成参数"><a href="#第二步：在-giscus-app-生成参数" class="headerlink" title="第二步：在 giscus.app 生成参数"></a>第二步：在 giscus.app 生成参数</h2><p>打开 <a target="_blank" rel="noopener" href="https://giscus.app/zh-CN">https://giscus.app/zh-CN</a>，按页面提示填写：</p>
+<ul>
+<li><strong>仓库</strong>：填 <code>用户名/仓库名</code>，例如 <code>Kevin-sol/Kevin-sol.github.io</code>。如果前面三个条件都满足，下方会显示“成功！该仓库满足所有条件”。</li>
+<li><strong>页面 ↔️ Discussion 映射关系</strong>：我选的是 <code>pathname</code>，即用文章的 URL 路径作为 Discussion 的标题。</li>
+<li><strong>Discussion 分类</strong>：选上一步建的 <code>Comments</code>。</li>
+<li><strong>特性</strong>：可以勾选“启用主帖子上的反应（reaction）”，以及“将评论框放在评论上方”。</li>
+<li><strong>主题</strong>：这里随便选，后面会在 Fluid 配置里分别指定亮色 &#x2F; 暗色主题。</li>
+</ul>
+<p>页面最下方会生成一段 <code>&lt;script&gt;</code> 代码，我们只需要其中四个值：</p>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs html"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://giscus.app/client.js&quot;</span></span><br><span class="hljs-tag">        <span class="hljs-attr">data-repo</span>=<span class="hljs-string">&quot;Kevin-sol/Kevin-sol.github.io&quot;</span></span><br><span class="hljs-tag">        <span class="hljs-attr">data-repo-id</span>=<span class="hljs-string">&quot;R_kgDO......&quot;</span></span><br><span class="hljs-tag">        <span class="hljs-attr">data-category</span>=<span class="hljs-string">&quot;Comments&quot;</span></span><br><span class="hljs-tag">        <span class="hljs-attr">data-category-id</span>=<span class="hljs-string">&quot;DIC_kwDO......&quot;</span></span><br><span class="hljs-tag">        <span class="hljs-attr">...</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p><code>data-repo-id</code> 和 <code>data-category-id</code> 是 GitHub 内部的节点 ID，每个仓库都不一样，必须从这里复制，不能手填。</p>
+<blockquote>
+<p>小提示：仓库的 <code>repo-id</code> 其实也可以通过公开 API 查到：<code>https://api.github.com/repos/用户名/仓库名</code> 返回结果里的 <code>node_id</code> 字段就是它。但 <code>category-id</code> 需要登录后用 GraphQL 查询，还是直接从 giscus.app 复制最省事。</p>
+</blockquote>
+<h2 id="第三步：配置-Fluid-主题"><a href="#第三步：配置-Fluid-主题" class="headerlink" title="第三步：配置 Fluid 主题"></a>第三步：配置 Fluid 主题</h2><p>Fluid 已经内置了 giscus 支持，不需要改任何模板，只要改主题配置文件。我的博客使用的是独立配置文件 <code>_config.fluid.yml</code>（它的优先级高于 <code>node_modules/hexo-theme-fluid/_config.yml</code>，升级主题时也不会被覆盖）。</p>
+<p>先在文章配置里打开评论，并指定类型为 <code>giscus</code>：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">post:</span><br>  <span class="hljs-attr">comments:</span><br>    <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span><br>    <span class="hljs-attr">type:</span> <span class="hljs-string">giscus</span><br></code></pre></td></tr></table></figure>
+
+<p>然后填写 giscus 的参数：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">giscus:</span><br>  <span class="hljs-attr">repo:</span> <span class="hljs-string">Kevin-sol/Kevin-sol.github.io</span><br>  <span class="hljs-attr">repo-id:</span> <span class="hljs-string">R_kgDO......</span>        <span class="hljs-comment"># 从 giscus.app 复制</span><br>  <span class="hljs-attr">category:</span> <span class="hljs-string">Comments</span><br>  <span class="hljs-attr">category-id:</span> <span class="hljs-string">DIC_kwDO......</span>  <span class="hljs-comment"># 从 giscus.app 复制</span><br>  <span class="hljs-attr">theme-light:</span> <span class="hljs-string">light</span><br>  <span class="hljs-attr">theme-dark:</span> <span class="hljs-string">dark_dimmed</span><br>  <span class="hljs-attr">mapping:</span> <span class="hljs-string">pathname</span><br>  <span class="hljs-attr">reactions-enabled:</span> <span class="hljs-number">1</span><br>  <span class="hljs-attr">emit-metadata:</span> <span class="hljs-number">0</span><br>  <span class="hljs-attr">input-position:</span> <span class="hljs-string">top</span><br>  <span class="hljs-attr">lang:</span> <span class="hljs-string">zh-CN</span><br></code></pre></td></tr></table></figure>
+
+<p>改完之后重新生成并本地预览：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">npx hexo clean<br>npx hexo generate<br>npx hexo server<br></code></pre></td></tr></table></figure>
+
+<p>注意：<code>hexo server</code> <strong>不会热更新配置文件</strong>，改了 <code>_config*.yml</code> 之后一定要重启服务，否则看到的还是旧效果——这个坑我在翻新博客的时候已经踩过一次了。</p>
+<h2 id="Fluid-是怎么接入-giscus-的"><a href="#Fluid-是怎么接入-giscus-的" class="headerlink" title="Fluid 是怎么接入 giscus 的"></a>Fluid 是怎么接入 giscus 的</h2><p>配置能生效，是因为 Fluid 在 <code>layout/_partials/comments/giscus.ejs</code> 里帮我们做了这几件事，了解一下有助于排查问题：</p>
+<p><strong>1. 只有 <code>repo</code> 和 <code>repo-id</code> 都填了才会渲染。</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ejs">&lt;% if (theme.giscus &amp;&amp; theme.giscus[&#x27;repo&#x27;] &amp;&amp; theme.giscus[&#x27;repo-id&#x27;]) &#123; %&gt;<br></code></pre></td></tr></table></figure>
+
+<p>所以如果评论区不显示，第一件事就是检查这两项有没有填、缩进对不对。</p>
+<p><strong>2. 把配置项自动转成 <code>data-*</code> 属性。</strong></p>
+<p>模板会遍历 <code>giscus</code> 下的所有配置，给每个键加上 <code>data-</code> 前缀，然后动态创建 <code>&lt;script src=&quot;https://giscus.app/client.js&quot;&gt;</code>。唯一的例外是以 <code>theme-</code> 开头的两个键，它们不会直接传给 giscus，而是用来决定当前该用哪套主题：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-keyword">var</span> light = <span class="hljs-string">&#x27;light&#x27;</span>;<br><span class="hljs-keyword">var</span> dark = <span class="hljs-string">&#x27;dark_dimmed&#x27;</span>;<br><span class="hljs-variable language_">window</span>.<span class="hljs-property">GiscusThemeLight</span> = light;<br><span class="hljs-variable language_">window</span>.<span class="hljs-property">GiscusThemeDark</span> = dark;<br>attributes[<span class="hljs-string">&#x27;data-theme&#x27;</span>] =<br>  <span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;data-user-color-scheme&#x27;</span>) === <span class="hljs-string">&#x27;dark&#x27;</span> ? dark : light;<br></code></pre></td></tr></table></figure>
+
+<p>这意味着 giscus 官方支持的其他参数（比如 <code>strict</code>、<code>loading</code>）也可以直接写进 <code>giscus:</code> 配置里，Fluid 会原样透传。</p>
+<p><strong>3. 懒加载。</strong></p>
+<p>脚本外面包了一层 <code>Fluid.utils.loadComments()</code>，它会等评论区滚动到可视区域附近才真正加载 giscus。没有往下翻到文末的读者，根本不会请求 <code>giscus.app</code>，对首屏速度没有影响。</p>
+<p><strong>4. 暗色模式实时切换。</strong></p>
+<p>giscus 是用 iframe 渲染的，外部 CSS 改不到它的样式。Fluid 的做法是在 <code>color-schema.js</code> 里监听明暗切换，然后通过 <code>postMessage</code> 通知 iframe 换主题：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-keyword">var</span> giscus = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;iframe.giscus-frame&#x27;</span>);<br><span class="hljs-keyword">if</span> (giscus) &#123;<br>  <span class="hljs-keyword">var</span> giscusTheme = schema === <span class="hljs-string">&#x27;dark&#x27;</span> ? <span class="hljs-variable language_">window</span>.<span class="hljs-property">GiscusThemeDark</span> : <span class="hljs-variable language_">window</span>.<span class="hljs-property">GiscusThemeLight</span>;<br>  <span class="hljs-keyword">const</span> message = &#123; <span class="hljs-attr">setConfig</span>: &#123; <span class="hljs-attr">theme</span>: giscusTheme &#125; &#125;;<br>  giscus.<span class="hljs-property">contentWindow</span>.<span class="hljs-title function_">postMessage</span>(&#123; <span class="hljs-attr">giscus</span>: message &#125;, <span class="hljs-string">&#x27;https://giscus.app&#x27;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>所以点击导航栏的明暗切换按钮时，评论区会跟着一起变色，不需要刷新页面。我选的 <code>dark_dimmed</code> 是偏灰蓝的暗色，和博客夜间模式的星空横幅搭配起来比纯黑的 <code>dark</code> 更柔和。</p>
+<h2 id="几个需要注意的细节"><a href="#几个需要注意的细节" class="headerlink" title="几个需要注意的细节"></a>几个需要注意的细节</h2><h3 id="映射方式选定后不要随便改"><a href="#映射方式选定后不要随便改" class="headerlink" title="映射方式选定后不要随便改"></a>映射方式选定后不要随便改</h3><p>选择 <code>pathname</code> 后，giscus 会用文章路径（比如 <code>/2026/11/30/blog-redesign-hexo-fluid/</code>）去匹配 Discussion。如果以后修改了 <code>_config.yml</code> 里的 <code>permalink</code> 格式，或者改了文章的文件名，路径变了，原来的评论就“找不到”了。</p>
+<p>如果担心这一点，可以：</p>
+<ul>
+<li>改用 <code>mapping: specific</code>，并在每篇文章里指定固定的 <code>term</code>；</li>
+<li>或者开启 <code>strict: 1</code>，让 giscus 用路径的 SHA-1 哈希匹配，避免标题相似的 Discussion 被误匹配。</li>
+</ul>
+<p>我的文章链接格式短期内不会变，所以保持了最简单的 <code>pathname</code>。</p>
+<h3 id="中文文件名的文章"><a href="#中文文件名的文章" class="headerlink" title="中文文件名的文章"></a>中文文件名的文章</h3><p>我早期有一篇文章叫《我的第一个博客》，文件名是中文，URL 里会被编码成一长串 <code>%E6%88%91...</code>。giscus 处理这种路径没有问题，只是 GitHub 上对应的 Discussion 标题会比较难看。新文章我都改用英文 slug 了，比如这篇是 <code>hexo-fluid-giscus-comments</code>。</p>
+<h3 id="单篇文章关闭评论"><a href="#单篇文章关闭评论" class="headerlink" title="单篇文章关闭评论"></a>单篇文章关闭评论</h3><p>如果某篇文章不想开评论（比如关于页、纯公告），在 Front-matter 里加一行即可：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">comments:</span> <span class="hljs-literal">false</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="旧评论无法直接迁移"><a href="#旧评论无法直接迁移" class="headerlink" title="旧评论无法直接迁移"></a>旧评论无法直接迁移</h3><p>Valine 的数据存在 LeanCloud 上，虽然可以从控制台导出 JSON，但 giscus 没有官方的导入工具，评论者身份也对不上 GitHub 账号。我的旧评论数量很少，就没有折腾迁移，直接从零开始了。如果你的旧评论很多，建议<strong>在 LeanCloud 停服之前先把数据导出备份</strong>。</p>
+<h2 id="最终效果"><a href="#最终效果" class="headerlink" title="最终效果"></a>最终效果</h2><p>部署后，文章底部会出现 giscus 评论框，访客点击“使用 GitHub 登录”即可评论；也可以不授权 giscus，直接点击评论数跳转到 GitHub 上对应的 Discussion 回复。</p>
+<p>对于博主来说，每条新评论都会像普通 Discussion 一样触发 GitHub 通知，在手机上的 GitHub App 里就能直接回复和管理，比以前登录 LeanCloud 控制台方便多了。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>整个迁移过程可以浓缩成四步：</p>
+<ol>
+<li>仓库开启 Discussions，并新建一个 Announcement 类型的分类；</li>
+<li>安装 giscus GitHub App，只授权博客仓库；</li>
+<li>在 giscus.app 拿到 <code>repo-id</code> 和 <code>category-id</code>；</li>
+<li>在 <code>_config.fluid.yml</code> 里填好参数，打开 <code>post.comments</code>。</li>
+</ol>
+<p>不需要服务器，不需要数据库，也不用担心哪天第三方服务又停了——评论就躺在自己的 GitHub 仓库里。欢迎在下面的评论区试试看 👇</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BB%BA%E7%AB%99/" class="category-chain-item">建站</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Hexo/" class="print-no-link">#Hexo</a>
+      
+        <a href="/tags/Fluid/" class="print-no-link">#Fluid</a>
+      
+        <a href="/tags/giscus/" class="print-no-link">#giscus</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>告别 Valine：用 giscus 给 Hexo Fluid 博客接入 GitHub Discussions 评论</div>
+      <div>https://kevin-sol.github.io/2026/12/08/hexo-fluid-giscus-comments/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>kevin</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月8日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="NC - 非商业性使用">
+                    <i class="iconfont icon-cc-nc"></i>
+                  </span>
+                </a>
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="SA - 相同方式共享">
+                    <i class="iconfont icon-cc-sa"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/11/30/blog-redesign-hexo-fluid/" title="时隔三年重启个人博客：从 Hexo NexT 7 到 Fluid 的翻新与踩坑记录">
+                        <span class="hidden-mobile">时隔三年重启个人博客：从 Hexo NexT 7 到 Fluid 的翻新与踩坑记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments">
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"Kevin-sol/Kevin-sol.github.io","repo-id":"R_kgDOISeWfw","category":"Comments","category-id":"DIC_kwDOISeWf84DM9Pl","theme-light":"light","theme-dark":"dark_dimmed","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN"};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark_dimmed';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <span>© 2022 - 2026 kevin</span> <span class="footer-sep">·</span> <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    
+      <script  src="/js/img-lazyload.js" ></script>
+    
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
