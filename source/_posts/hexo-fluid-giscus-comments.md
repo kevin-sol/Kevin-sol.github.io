@@ -1,6 +1,6 @@
 ---
 title: 告别 Valine：用 giscus 给 Hexo Fluid 博客接入 GitHub Discussions 评论
-date: 2026-12-08 18:00:00
+date: 2026-12-08 17:35:00
 tags:
   - Hexo
   - Fluid
