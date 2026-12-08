@@ -193,18 +193,16 @@ post:
     enable: true
   image_zoom:
     enable: true
-  # 评论：原 Valine（LeanCloud 国内节点）接口已无法访问，且 LeanCloud 将于 2027-01-12 停服，暂时关闭。
-  # 推荐改用 giscus（基于 GitHub Discussions）：在 https://giscus.app 生成参数后填到下方 giscus 配置，
-  # 再把这里改为 enable: true / type: giscus 即可。
+  # 评论：原 Valine（LeanCloud）已失效并将于 2027-01-12 停服，现改用 giscus（基于 GitHub Discussions）。
   comments:
-    enable: false
+    enable: true
     type: giscus
 
 giscus:
-  repo:          # 例如 Kevin-sol/Kevin-sol.github.io
-  repo-id:
-  category:
-  category-id:
+  repo: Kevin-sol/Kevin-sol.github.io
+  repo-id: R_kgDOISeWfw
+  category: Comments
+  category-id: DIC_kwDOISeWf84DM9Pl
   theme-light: light
   theme-dark: dark_dimmed
   mapping: pathname
