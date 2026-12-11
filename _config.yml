@@ -101,6 +101,8 @@ theme: fluid
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
+## 日常发布已改为 GitHub Actions 自动部署（.github/workflows/deploy.yml）：
+## 推送 hexo 分支即可。以下配置仅作为本地 `hexo deploy` 的手动备用方案。
 deploy:
   type: git
   repo: https://github.com/kevin-sol/Kevin-sol.github.io.git

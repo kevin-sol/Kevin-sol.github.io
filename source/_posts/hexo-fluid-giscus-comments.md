@@ -6,7 +6,7 @@ tags:
   - Fluid
   - giscus
 categories:
-  - 建站
+  - 建站记录
 excerpt: LeanCloud 即将停服，老博客的 Valine 评论区早已打不开。这篇记录如何用 giscus 把评论搬到 GitHub Discussions 上：零服务器、零数据库、自动跟随暗色模式。
 ---
 
