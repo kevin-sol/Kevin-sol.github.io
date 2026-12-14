@@ -1,0 +1,1012 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/apple-touch-icon.png">
+  <link rel="icon" href="/img/favicon.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#4d6aa6">
+  <meta name="author" content="kevin">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="不想动电脑内置硬盘上的 Windows，又想日常用上 Omarchy。这篇记录我如何把一块移动硬盘一分为二：前半块用 Ventoy 当万能启动盘，后半块装 Omarchy，再用 rEFInd 在开机时选择系统。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一块移动硬盘装下启动盘和第二个系统：Ventoy + Omarchy + rEFInd 双系统记录">
+<meta property="og:url" content="https://kevin-sol.github.io/2026/12/14/external-ssd-ventoy-omarchy-refind/index.html">
+<meta property="og:site_name" content="Kevin_blog">
+<meta property="og:description" content="不想动电脑内置硬盘上的 Windows，又想日常用上 Omarchy。这篇记录我如何把一块移动硬盘一分为二：前半块用 Ventoy 当万能启动盘，后半块装 Omarchy，再用 rEFInd 在开机时选择系统。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-14T05:50:00.000Z">
+<meta property="article:modified_time" content="2026-12-14T05:47:07.417Z">
+<meta property="article:author" content="kevin">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="Omarchy">
+<meta property="article:tag" content="Ventoy">
+<meta property="article:tag" content="rEFInd">
+<meta property="article:tag" content="双系统">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>一块移动硬盘装下启动盘和第二个系统：Ventoy + Omarchy + rEFInd 双系统记录 - Kevin_blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"kevin-sol.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":80,"cursorChar":"|","loop":false,"scope":["home"]},"anchorjs":{"enable":true,"element":"h2,h3,h4","placement":"left","visible":"hover","icon":"#"},"progressbar":{"enable":true,"height_px":3,"color":"#f0a58a","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":true,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="Kevin_blog" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+
+<div class="header-inner " style="height: 60vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Kevin&#39;s Blog</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/banner.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">一块移动硬盘装下启动盘和第二个系统：Ventoy + Omarchy + rEFInd 双系统记录</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-14 13:50" pubdate>
+          2026年12月14日
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          5.3k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          9 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+  
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">一块移动硬盘装下启动盘和第二个系统：Ventoy + Omarchy + rEFInd 双系统记录</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    本文最后更新于 2026年12月14日
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <p>前面几篇都在折腾博客本身，这次换个方向，记录一次装系统的过程。</p>
+<p>起因很简单：最近对 DHH 做的 <a target="_blank" rel="noopener" href="https://omarchy.org/">Omarchy</a> 很感兴趣，它是一个基于 Arch Linux + Hyprland 的发行版，开箱就是一套配好的平铺窗口桌面。但我的电脑内置硬盘上是日常要用的 Windows，不想冒险分区。正好手边有一块移动硬盘，就有了这个方案：</p>
+<ul>
+<li><strong>移动硬盘前半部分</strong>：装 Ventoy，当作能放一堆 ISO 的万能启动盘；</li>
+<li><strong>移动硬盘后半部分</strong>：装 Omarchy，当第二个系统；</li>
+<li><strong>内置硬盘的 EFI 分区</strong>：装 rEFInd，开机时图形化地选择进 Windows、Omarchy 还是 Ventoy。</li>
+</ul>
+<h2 id="最终效果"><a href="#最终效果" class="headerlink" title="最终效果"></a>最终效果</h2><p>开机后先进入 rEFInd，屏幕上并排显示几个图标：</p>
+<ul>
+<li><strong>Windows</strong>：内置硬盘上的 Windows Boot Manager；</li>
+<li><strong>Omarchy</strong>：移动硬盘上 Omarchy 自己的引导程序；</li>
+<li><strong>Ventoy</strong>：移动硬盘上的 Ventoy，需要装系统、救援时直接从这里进。</li>
+</ul>
+<p>拔掉移动硬盘时，rEFInd 找不到后两项，就只剩 Windows，照常使用不受影响。</p>
+<h2 id="整体结构"><a href="#整体结构" class="headerlink" title="整体结构"></a>整体结构</h2><p>先放一张磁盘布局，后面每一步都是在搭这张图：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs text">内置硬盘（Windows 所在，不动分区）<br>├── EFI 系统分区（ESP）<br>│   ├── EFI/Microsoft/   ← Windows Boot Manager<br>│   └── EFI/refind/      ← 新装的 rEFInd（开机默认启动它）<br>└── Windows 分区 …<br><br>移动硬盘（GPT）<br>├── 分区 1：Ventoy 数据分区（exFAT，放 ISO）<br>├── 分区 2：VTOYEFI（Ventoy 的引导分区，约 32MB，不要动）<br>├── 分区 3：Omarchy 的 boot 分区（安装器自动创建）<br>└── 分区 4：Omarchy 根分区（LUKS 加密 + btrfs，安装器自动创建）<br></code></pre></td></tr></table></figure>
+
+<p>装好之后可以在 Linux 下用 <code>lsblk -f</code> 查看实际的分区情况，和这张图对照。</p>
+<p>这里有一个关键点：<strong>rEFInd 并不需要知道 Omarchy 装在哪</strong>。它开机时会扫描所有磁盘上的 EFI 分区，找到哪些 <code>.efi</code> 引导程序就显示哪些图标。所以 Omarchy 的引导文件放在移动硬盘上，rEFInd 放在内置硬盘上，两者互不干扰。</p>
+<h2 id="准备工作"><a href="#准备工作" class="headerlink" title="准备工作"></a>准备工作</h2><ul>
+<li>一块移动硬盘，<strong>上面的数据会被全部清空</strong>，提前备份；</li>
+<li>Ventoy：<a target="_blank" rel="noopener" href="https://www.ventoy.net/">https://www.ventoy.net/</a>；</li>
+<li>Omarchy ISO：<a target="_blank" rel="noopener" href="https://omarchy.org/">https://omarchy.org/</a>，普通 Intel &#x2F; AMD 电脑选 x86 版本（中国大陆可以从 omarchy.cn 下载 China 版）；</li>
+<li>rEFInd：<a target="_blank" rel="noopener" href="https://www.rodsbooks.com/refind/">https://www.rodsbooks.com/refind/</a>；</li>
+<li><strong>一把有线或 2.4G 无线键盘</strong>。Omarchy 默认全盘加密，开机输入解密密码时蓝牙键盘还没连上，这一点官方手册专门强调过。笔记本自带键盘没问题。</li>
+</ul>
+<h3 id="BIOS-设置"><a href="#BIOS-设置" class="headerlink" title="BIOS 设置"></a>BIOS 设置</h3><p>进 BIOS &#x2F; UEFI 设置（不同品牌按键不同，常见的是 F2、F10 或 Del）：</p>
+<ol>
+<li><strong>关闭 Secure Boot</strong>。Omarchy 的安装 U 盘目前无法在 Secure Boot 开启时启动，rEFInd 默认也没有签名。TPM 2.0 保持开启即可。</li>
+<li>确认是 <strong>UEFI 模式</strong>启动，而不是 Legacy &#x2F; CSM。</li>
+</ol>
+<blockquote>
+<p>如果 Windows 开了 BitLocker，改 BIOS 设置或启动顺序后，Windows 可能会要求输入 BitLocker 恢复密钥。动手之前先到 <a target="_blank" rel="noopener" href="https://account.microsoft.com/devices/recoverykey">https://account.microsoft.com/devices/recoverykey</a> 确认能查到恢复密钥。</p>
+</blockquote>
+<h2 id="第一步：用-Ventoy-制作启动盘，并预留空间"><a href="#第一步：用-Ventoy-制作启动盘，并预留空间" class="headerlink" title="第一步：用 Ventoy 制作启动盘，并预留空间"></a>第一步：用 Ventoy 制作启动盘，并预留空间</h2><p>这一步决定了后面 Omarchy 有没有地方装。Ventoy 默认会占满整块硬盘，所以<strong>安装 Ventoy 时就要预留空间</strong>，装完之后分区布局是改不了的。</p>
+<p>在 Windows 上运行 <code>Ventoy2Disk.exe</code>：</p>
+<ol>
+<li><code>配置选项</code> → <code>显示所有设备</code>：移动硬盘默认可能不显示，需要勾选这一项，然后在设备列表里<strong>仔细确认选中的是移动硬盘</strong>；</li>
+<li><code>配置选项</code> → <code>分区类型</code> → 选 <strong>GPT</strong>；</li>
+<li><code>配置选项</code> → <code>分区设置</code> → 勾选 <strong>在磁盘最后保留一部分空间</strong>，填入要留给 Omarchy 的大小（建议至少 50GB，日常使用留 100GB 以上更从容）；</li>
+<li><code>配置选项</code> → <code>安全启动支持</code>：前面已经关了 Secure Boot，这里可以不勾；</li>
+<li>点击「安装」。</li>
+</ol>
+<p>选 GPT 而不是默认的 MBR，是因为 MBR 最多只能有 4 个主分区，Ventoy 自己就占了 2 个，后面 Omarchy 还要再建 2 个，用 GPT 更省心。</p>
+<p>装好之后，把 Omarchy 的 ISO 直接复制到 Ventoy 分区里就行，不需要再用 Rufus 之类的工具烧录。</p>
+<h2 id="第二步：从-Ventoy-启动-Omarchy-安装器"><a href="#第二步：从-Ventoy-启动-Omarchy-安装器" class="headerlink" title="第二步：从 Ventoy 启动 Omarchy 安装器"></a>第二步：从 Ventoy 启动 Omarchy 安装器</h2><p>重启电脑，按启动菜单键（常见的是 F12、F11 或 Esc）选择移动硬盘启动，进入 Ventoy 菜单后选中 Omarchy 的 ISO。</p>
+<p>如果默认模式启动卡住，可以在 Ventoy 菜单里选中 ISO 后按 <code>Ctrl+r</code> 切换到 GRUB2 模式再试，或者按 <code>Ctrl+d</code> 用 memdisk 模式把整个 ISO 读进内存启动。</p>
+<p>进入安装器后，如果只是想先看看，可以在欢迎界面按空格试用完整桌面，不会动任何磁盘。</p>
+<h2 id="第三步：把-Omarchy-装进预留空间"><a href="#第三步：把-Omarchy-装进预留空间" class="headerlink" title="第三步：把 Omarchy 装进预留空间"></a>第三步：把 Omarchy 装进预留空间</h2><p>安装器会依次问键盘布局、用户名、密码、时区等问题，照常填写。</p>
+<p>到了<strong>选择磁盘</strong>这一步，是全文最需要小心的地方：</p>
+<ol>
+<li><strong>选择移动硬盘</strong>，不要选内置硬盘。可以根据容量和型号区分，拿不准的话先在试用桌面里用 <code>lsblk</code> 确认；</li>
+<li>选完磁盘后，安装器会给出两种方式：<strong>全盘安装</strong>（Full disk install）和<strong>剩余空间安装</strong>（Free space install）。<strong>一定要选 Free space install</strong>，否则会把 Ventoy 一起清空；</li>
+<li>确认摘要信息无误后开始安装。</li>
+</ol>
+<p>Free space install 会在剩余空间里自动创建 Omarchy 的 boot 分区和一个 LUKS 加密的根分区，不会碰前面的 Ventoy 分区。官方说快的机器一分钟就能装完，装在移动硬盘上会慢一些，取决于硬盘和 USB 接口的速度。</p>
+<p>装完重启。这时电脑的启动顺序很可能已经被改成优先启动 Omarchy。可以先进一次 Omarchy，确认系统正常，再继续下一步。</p>
+<h2 id="第四步：在内置硬盘的-EFI-分区安装-rEFInd"><a href="#第四步：在内置硬盘的-EFI-分区安装-rEFInd" class="headerlink" title="第四步：在内置硬盘的 EFI 分区安装 rEFInd"></a>第四步：在内置硬盘的 EFI 分区安装 rEFInd</h2><p>为什么不直接用 Omarchy 自带的引导程序选系统？</p>
+<ul>
+<li>Omarchy 的引导程序装在<strong>移动硬盘</strong>上。移动硬盘一拔，如果电脑默认从它启动，就会直接跳回 Windows，但每次插上又要按启动菜单键去选，不够方便；</li>
+<li>用 Omarchy 自带的引导菜单启动 Windows 时，如果 Windows 开了 BitLocker，官方手册提到会要求输入恢复密钥；</li>
+<li>rEFInd 装在<strong>内置硬盘</strong>上，永远在。它会自动发现插着的移动硬盘上的 Omarchy 和 Ventoy，不插就只显示 Windows，正好符合「移动硬盘即插即用」的需求。</li>
+</ul>
+<p>rEFInd 可以在 Omarchy 里装，也可以在 Windows 里装，两种方法任选其一。</p>
+<h3 id="方法-A：在-Omarchy-里手动安装（推荐）"><a href="#方法-A：在-Omarchy-里手动安装（推荐）" class="headerlink" title="方法 A：在 Omarchy 里手动安装（推荐）"></a>方法 A：在 Omarchy 里手动安装（推荐）</h3><p>注意不能直接运行 <code>refind-install</code>：它默认会装到当前系统挂载在 <code>/boot</code> 的 EFI 分区，也就是<strong>移动硬盘</strong>上的那个，而我们要装到内置硬盘上。所以按 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org/title/REFInd">ArchWiki</a> 的方法手动安装。</p>
+<p>先找到内置硬盘的 EFI 分区：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">lsblk -f<br></code></pre></td></tr></table></figure>
+
+<p>找到内置硬盘上一个几百 MB、<code>vfat</code> 格式的分区，比如 <code>/dev/nvme0n1p1</code>。下面的命令都以它为例，请换成你自己的设备名：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs bash">sudo pacman -S refind<br><br><span class="hljs-comment"># 挂载内置硬盘的 EFI 分区</span><br>sudo <span class="hljs-built_in">mkdir</span> -p /mnt/winefi<br>sudo mount /dev/nvme0n1p1 /mnt/winefi<br><br><span class="hljs-comment"># 复制 rEFInd 文件</span><br>sudo <span class="hljs-built_in">mkdir</span> -p /mnt/winefi/EFI/refind<br>sudo <span class="hljs-built_in">cp</span> /usr/share/refind/refind_x64.efi /mnt/winefi/EFI/refind/<br>sudo <span class="hljs-built_in">cp</span> -r /usr/share/refind/drivers_x64 /usr/share/refind/icons /mnt/winefi/EFI/refind/<br>sudo <span class="hljs-built_in">cp</span> /usr/share/refind/refind.conf-sample /mnt/winefi/EFI/refind/refind.conf<br><br><span class="hljs-comment"># 在 UEFI 里注册启动项（--disk 和 --part 指向内置硬盘的 EFI 分区）</span><br>sudo efibootmgr --create --disk /dev/nvme0n1 --part 1 \<br>  --loader <span class="hljs-string">&#x27;\EFI\refind\refind_x64.efi&#x27;</span> --label <span class="hljs-string">&#x27;rEFInd Boot Manager&#x27;</span> --unicode<br></code></pre></td></tr></table></figure>
+
+<p><code>efibootmgr</code> 新建的启动项一般会被放到启动顺序的第一位。可以用 <code>efibootmgr</code> 不带参数查看，确认 <code>BootOrder</code> 第一项是 rEFInd。</p>
+<h3 id="方法-B：在-Windows-里手动安装"><a href="#方法-B：在-Windows-里手动安装" class="headerlink" title="方法 B：在 Windows 里手动安装"></a>方法 B：在 Windows 里手动安装</h3><ol>
+<li>下载 rEFInd 的 binary zip 并解压；</li>
+<li>以管理员身份打开终端，挂载 EFI 分区：<code>mountvol S: /S</code>；</li>
+<li>把解压后的 <code>refind</code> 文件夹复制到 <code>S:\EFI\refind</code>，并把其中的 <code>refind.conf-sample</code> 改名为 <code>refind.conf</code>；</li>
+<li>让 rEFInd 成为默认启动项：<code>bcdedit /set &quot;&#123;bootmgr&#125;&quot; path \EFI\refind\refind_x64.efi</code>。</li>
+</ol>
+<h2 id="第五步：调整-rEFInd-配置"><a href="#第五步：调整-rEFInd-配置" class="headerlink" title="第五步：调整 rEFInd 配置"></a>第五步：调整 rEFInd 配置</h2><p>rEFInd 默认会扫描出所有能找到的 <code>.efi</code> 文件，第一次开机时图标可能有一大排，有重复的、有用不上的。编辑 EFI 分区里的 <code>EFI/refind/refind.conf</code>，常用的几项：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs conf"># 等待时间（秒），超时后启动默认项<br>timeout 10<br><br># 默认选中上一次启动的系统<br>default_selection +<br><br># 只扫描 EFI 引导程序，不显示其他杂项<br>scanfor internal,external,manual<br><br># 隐藏重复或用不上的入口（按 rEFInd 界面里显示的路径填写）<br># 比如隐藏 EFI fallback 入口：<br># dont_scan_files EFI/BOOT/BOOTX64.EFI<br></code></pre></td></tr></table></figure>
+
+<p>其中 <code>external</code> 表示扫描外接设备，<strong>一定要保留</strong>，否则移动硬盘上的 Omarchy 和 Ventoy 不会显示。</p>
+<p>rEFInd 能看到 Omarchy，靠的是移动硬盘上 boot 分区里 Omarchy 自己的引导程序（可以在 Omarchy 里运行 <code>omarchy-boot-backend</code> 查看是 Limine 还是 systemd-boot）。rEFInd 只负责把控制权交给它，Omarchy 的 LUKS 解密和快照菜单照常工作。</p>
+<p>如果觉得默认界面不好看，可以装一个主题，比如 <a target="_blank" rel="noopener" href="https://github.com/bobafetthotmail/refind-theme-regular">refind-theme-regular</a>。</p>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><p>这类方案比较容易遇到下面这些问题，整理在这里方便排查。</p>
+<h3 id="1-移动硬盘在-Ventoy-里不显示"><a href="#1-移动硬盘在-Ventoy-里不显示" class="headerlink" title="1. 移动硬盘在 Ventoy 里不显示"></a>1. 移动硬盘在 Ventoy 里不显示</h3><p>Ventoy2Disk 默认只列出 U 盘，硬盘盒会被识别成普通硬盘而被隐藏。需要在 <code>配置选项</code> 里勾选 <code>显示所有设备</code>。勾上之后内置硬盘也会出现在列表里，<strong>一定看清楚再点安装</strong>。</p>
+<h3 id="2-开机直接进了-Windows，没有出现-rEFInd"><a href="#2-开机直接进了-Windows，没有出现-rEFInd" class="headerlink" title="2. 开机直接进了 Windows，没有出现 rEFInd"></a>2. 开机直接进了 Windows，没有出现 rEFInd</h3><p>常见原因：</p>
+<ul>
+<li>Windows 大版本更新后，有时会把 Windows Boot Manager 重新放回启动顺序第一位；</li>
+<li>用了方法 A，但 BIOS 里的启动顺序没有保存。</li>
+</ul>
+<p>解决办法：进 BIOS 把 rEFInd 调到第一位，或者在 Omarchy 里用 <code>efibootmgr -o</code> 重新设置启动顺序。</p>
+<h3 id="3-rEFInd-里看不到-Omarchy"><a href="#3-rEFInd-里看不到-Omarchy" class="headerlink" title="3. rEFInd 里看不到 Omarchy"></a>3. rEFInd 里看不到 Omarchy</h3><ul>
+<li>检查 <code>refind.conf</code> 里的 <code>scanfor</code> 是否包含 <code>external</code>；</li>
+<li>有些电脑的 USB 控制器在开机早期初始化得比较慢，可以把 <code>timeout</code> 调大一点，或者在 rEFInd 界面按 <code>Esc</code> 重新扫描。</li>
+</ul>
+<h3 id="4-启动-Windows-时要求输入-BitLocker-恢复密钥"><a href="#4-启动-Windows-时要求输入-BitLocker-恢复密钥" class="headerlink" title="4. 启动 Windows 时要求输入 BitLocker 恢复密钥"></a>4. 启动 Windows 时要求输入 BitLocker 恢复密钥</h3><p>改了启动链之后，Windows 的 BitLocker 可能检测到变化。输入一次恢复密钥后一般就不会再提示了。所以动手前一定要先备份好恢复密钥。</p>
+<h3 id="5-开机输入-LUKS-密码时键盘没反应"><a href="#5-开机输入-LUKS-密码时键盘没反应" class="headerlink" title="5. 开机输入 LUKS 密码时键盘没反应"></a>5. 开机输入 LUKS 密码时键盘没反应</h3><p>Omarchy 默认全盘加密，开机时要输入解密密码，这时蓝牙键盘还没连接。用笔记本键盘、有线键盘或 2.4G 接收器的键盘都可以。</p>
+<h3 id="6-移动硬盘的速度"><a href="#6-移动硬盘的速度" class="headerlink" title="6. 移动硬盘的速度"></a>6. 移动硬盘的速度</h3><p>系统装在移动硬盘上，速度取决于硬盘本身和 USB 接口。建议用 NVMe 硬盘盒插在 USB 3.2 或雷电接口上，日常使用基本感觉不到区别。用机械移动硬盘或插在 USB 2.0 口上会明显卡顿。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><table>
+<thead>
+<tr>
+<th align="left">部分</th>
+<th align="left">位置</th>
+<th align="left">作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Ventoy</td>
+<td align="left">移动硬盘前半部分</td>
+<td align="left">万能启动盘，放 ISO 装系统、救援</td>
+</tr>
+<tr>
+<td align="left">Omarchy</td>
+<td align="left">移动硬盘后半部分</td>
+<td align="left">第二个系统，LUKS 全盘加密</td>
+</tr>
+<tr>
+<td align="left">rEFInd</td>
+<td align="left">内置硬盘 EFI 分区</td>
+<td align="left">开机选择系统，自动识别移动硬盘</td>
+</tr>
+<tr>
+<td align="left">Windows</td>
+<td align="left">内置硬盘</td>
+<td align="left">原有系统，分区完全没动</td>
+</tr>
+</tbody></table>
+<p>这套方案最大的好处是：<strong>内置硬盘的分区一点没动</strong>，只是在 EFI 分区里多放了一个 rEFInd。移动硬盘插上就是双系统加启动盘，拔下来电脑还是原来的样子。</p>
+<p>后面用 Omarchy 一段时间之后，再写一篇它的日常配置和使用感受。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%8A%98%E8%85%BE%E8%AE%B0%E5%BD%95/" class="category-chain-item">折腾记录</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Linux/" class="print-no-link">#Linux</a>
+      
+        <a href="/tags/Omarchy/" class="print-no-link">#Omarchy</a>
+      
+        <a href="/tags/Ventoy/" class="print-no-link">#Ventoy</a>
+      
+        <a href="/tags/rEFInd/" class="print-no-link">#rEFInd</a>
+      
+        <a href="/tags/%E5%8F%8C%E7%B3%BB%E7%BB%9F/" class="print-no-link">#双系统</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>一块移动硬盘装下启动盘和第二个系统：Ventoy + Omarchy + rEFInd 双系统记录</div>
+      <div>https://kevin-sol.github.io/2026/12/14/external-ssd-ventoy-omarchy-refind/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>kevin</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月14日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="NC - 非商业性使用">
+                    <i class="iconfont icon-cc-nc"></i>
+                  </span>
+                </a>
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="SA - 相同方式共享">
+                    <i class="iconfont icon-cc-sa"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/11/hexo-github-actions-deploy/" title="告别 hexo d：用 GitHub Actions 自动部署 Hexo 博客">
+                        <span class="hidden-mobile">告别 hexo d：用 GitHub Actions 自动部署 Hexo 博客</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments">
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"Kevin-sol/Kevin-sol.github.io","repo-id":"R_kgDOISeWfw","category":"Comments","category-id":"DIC_kwDOISeWf84DM9Pl","theme-light":"light","theme-dark":"dark_dimmed","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN"};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark_dimmed';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <span>© 2022 - 2026 kevin</span> <span class="footer-sep">·</span> <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    
+      <script  src="/js/img-lazyload.js" ></script>
+    
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
